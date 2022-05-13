@@ -24,7 +24,5 @@ find . -type d -exec chmod 755 {} +
 
 5. disable `$setup_free_access`
 6. setup recaptcha v2, "I'm not a robot" Checkbox site keys
-7. edit `includes/constants.inc.php` to put Australia at the front of the list, where it should be. Aussie Aussie Aussie oi oi oi.
-
 
 **Not working? Problems?**: follow hint under step four above.
