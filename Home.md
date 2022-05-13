@@ -1,6 +1,11 @@
 ## Deployment Procedure
 
-1. set database config and `scp -r *` to remote host
+1. set database config and copy source to remote host:
+
+```
+rsync -av -e ssh --exclude='.vscode' --exclude='.git' --exclude='.github'  --exclude='.vscode' /home/chris/src/brewcompetitiononlineentry/ wgsite:/home/westdpkj/comps.westgatebrewers.org
+```
+
 2. set database config and `scp .htaccess` to remote host
 3. fix remote permissions:
 
