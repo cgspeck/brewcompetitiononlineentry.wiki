@@ -29,5 +29,6 @@ find . -type d -exec chmod 755 {} +
 
 6. disable `$setup_free_access`
 7. setup recaptcha v2, "I'm not a robot" Checkbox site keys
+8. setup custom styles
 
 **Not working? Problems?**: follow hint under step four above.
