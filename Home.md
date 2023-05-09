@@ -11,6 +11,12 @@
 rsync -av -e ssh --exclude='.vscode' --exclude='.git' --exclude='.github'  --exclude='.vscode' --exclude='private' /home/chris/src/brewcompetitiononlineentry/ wgsite:/home/westdpkj/comps.westgatebrewers.org
 ```
 
+If there is an (untracked) `config.local.php`, copy it across the default one:
+
+```
+scp /home/chris/src/brewcompetitiononlineentry/site/config.local.php wgsite:/home/westdpkj/comps.westgatebrewers.org/site/config.php
+```
+
 3. set database config and `scp .htaccess` to remote host
 4. fix remote permissions:
 
