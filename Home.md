@@ -62,7 +62,7 @@ function limit_category($style_num, $uid)
 
 ## Setting Up Custom Styles
 
-### Direct insert with v2.4.0.3 compatible schema
+### Direct insert
 
 Use this SQL to create Speciality Stout category and sub-categories (valid for v2.5.0.1):
 
