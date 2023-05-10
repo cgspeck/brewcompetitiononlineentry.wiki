@@ -8,7 +8,10 @@
 2. set database config and copy source to remote host:
 
 ```
-# for an upgrade
+# for an upgrade - preview
+rsync -av -e ssh --exclude='.vscode' --exclude='.git' --exclude='.github'  --exclude='.vscode' --exclude='private' --exclude='site/config.php' /home/chris/src/brewcompetitiononlineentry/ wgsite:/home/westdpkj/test.westgatebrewers.org
+
+# for an upgrade - prod
 rsync -av -e ssh --exclude='.vscode' --exclude='.git' --exclude='.github'  --exclude='.vscode' --exclude='private' --exclude='site/config.php' /home/chris/src/brewcompetitiononlineentry/ wgsite:/home/westdpkj/comps.westgatebrewers.org
 
 # for a new install
