@@ -17,10 +17,12 @@
 
 - registration system works
 - registration screen:
-  - ...
+  - has Australia and New Zealand as top choices for country
+  - has Westgate as top choice for club
+  - does not ask user for AHA membership number
 - user can log in after being logged out
 - info screen:
-  - ...
+  - does not ask user for AHA membership number
 
 ## A registered user can add entries
 
@@ -28,38 +30,45 @@
 - works registering a second entry in Category A
 - restricted from registering a third entry in Cagetory A
 - works registering a single entry in Category B
+- works collecting allergern information
 - works registering a Speciality entry
-  - speciality entry prompts for details (?)
+  - speciality entry prompts for details
 
 ## A registered user with entries can pay for those entries
 
+- disable password lock
 - attempted but aborted attempt to pay works
 - successful attempt to pay works
+- enable password lock
 
 ## A registered user may sign up as a judge or steward
 
 - the CTA appears on the main site
 - the judge/steward registration process works
   - no venue needs to be selected on the judge form
-  - no venie needs to be selected on the steward form
+  - no venue needs to be selected on the steward form
+- enrolling as judge assign user to sole avaliable location in admin dashboard
+- enrolling as steward assign user to sole avaliable location in admin dashboard
 
 # Judge User Journey
 
 - A user may register as a judge
 - The registration form:
 
-    - ...
+  - does not ask user for AHA membership number
+  - does not require specifying a judging session
 
-- Judges are automatically enrolled into the single scheduled session
+- Judges are automatically enrolled into the sole avaliable location
 
 # Steward User Journey
 
 - A user may register as a steward
 - The registration form:
 
-    - ...
+  - does not ask user for AHA membership number
+  - does not require specifying a judging session
 
-- Stewards are automatically enrolled into the single scheduled session
+- Stewards are automatically enrolled into the sole avaliable location
 
 # Admin functions
 
