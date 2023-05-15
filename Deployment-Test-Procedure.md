@@ -86,6 +86,9 @@
 # Bulk Test
 
 - restore the database
+  - delete main db
+  - copy backup across
+  - fix perms
 - establish a MariaDB reverse tunnel
 - use [Westgate Brewers BCOE&M Test Data Generator](https://github.com/cgspeck/westgate-bcoem-testdata) to populate competition data
 - put comp into comp mode, assign judges, etc
@@ -100,5 +103,8 @@
 # Cleanup
 
 -  restore database backup - copy `..._bak_yyyy` over source and delete `..._bak_yyyy`
+  - delete main db
+  - copy backup across
+  - fix perms
 -  remove password restriction in `.htaccess`
 
