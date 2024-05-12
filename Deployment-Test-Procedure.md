@@ -11,6 +11,21 @@
 
 ## A user may see calls to register as a judge or steward
 
+# Carry-over User Accounts
+
+## A person with an existing account
+
+- can log in
+- can edit their info
+- can add an entry
+
+## A person with an existing account and they have forgotten their password
+
+- can request password reset
+- can receive reset email with working link
+- can reset their password
+- can log in
+
 # Contestant User Journey
 
 ## A contestant may register
