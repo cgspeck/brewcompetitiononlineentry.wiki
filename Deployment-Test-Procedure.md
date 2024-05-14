@@ -3,6 +3,11 @@
 1. download a backup of database
 2. copy database to `_bak_YYYY`
 3. lock down the site
+
+a) Copy `.htaccess.restricted` over `.htaccess`
+
+b) This will still let through PayPal callbacks but block everything else
+
 4. change price per entry to $1.00
 
 # Public User Journey
@@ -22,9 +27,6 @@
 ## A person with an existing account and they have forgotten their password
 
 - can request password reset
-- can receive reset email with working link
-- can reset their password
-- can log in
 
 # Contestant User Journey
 
@@ -43,18 +45,18 @@
 
 - works registering a single entry in Category A
 - works registering a second entry in Category A
-- restricted from registering a third entry in Cagetory A
+- restricted from registering a third entry in Category A
 - works registering a single entry in Category B
-- works collecting allergern information
+- works collecting allergen information
 - works registering a Speciality entry
   - speciality entry prompts for details
 
 ## A registered user with entries can pay for those entries
 
-- disable password lock
 - attempted but aborted attempt to pay works
 - successful attempt to pay works
-- enable password lock
+- user can print bottle labels
+- QR codes appear on those labels
 
 ## A registered user may sign up as a judge or steward
 
@@ -62,8 +64,8 @@
 - the judge/steward registration process works
   - no venue needs to be selected on the judge form
   - no venue needs to be selected on the steward form
-- enrolling as judge assign user to sole avaliable location in admin dashboard
-- enrolling as steward assign user to sole avaliable location in admin dashboard
+- enrolling as judge assign user to sole available location in admin dashboard
+- enrolling as steward assign user to sole available location in admin dashboard
 
 # Judge User Journey
 
@@ -73,7 +75,7 @@
   - does not ask user for AHA membership number
   - does not require specifying a judging session
 
-- Judges are automatically enrolled into the sole avaliable location
+- Judges are automatically enrolled into the sole available location
 
 # Steward User Journey
 
@@ -83,7 +85,7 @@
   - does not ask user for AHA membership number
   - does not require specifying a judging session
 
-- Stewards are automatically enrolled into the sole avaliable location
+- Stewards are automatically enrolled into the sole available location
 
 # Admin functions
 
@@ -94,26 +96,52 @@
 
 ## Organising the Competition
 
-- put competition into comp mode
-- judges should be avaliable
-- stewards should be avaliable
+- go to "Administration: Tables"
 
-# Bulk Test
+Admin -> Organizing -> Manage Tables
+
+- run through steps 1 to 2, and 5 to assign judges/stewards, define tables, and assign judges and stewards to tables
+
+Step 3 is not used with queued judging.
+
+Step 4 doesn't appear necessary with only a single judging session.
+
+- put competition into comp mode
+- judges should be available
+- stewards should be available
+- pull sheets should be available
+
+> Admin -> Admin Dashboard -> Reports -> Pullsheets -> All By Table - Entry Nos
+
+- pull sheets should have page-breaks between each table/style
+
+# Competition Simulation (Bulk Test)
 
 - restore the database
   - delete main db
   - copy backup across
-  - fix perms
+  - fix perms 
+
+Cpanel -> Databases and assign correct user to new database
+
 - establish a MariaDB reverse tunnel
 - use [Westgate Brewers BCOE&M Test Data Generator](https://github.com/cgspeck/westgate-bcoem-testdata) to populate competition data
-- put comp into comp mode, assign judges, etc
-- use tool above to prepare a score spreadsheet
+- while the site is in "Manage Mode", go to "Administration: Tables"
+
+> Admin -> Organizing -> Manage Tables
+
+- run through steps 1 to 2, and 5 to assign judges/stewards, define tables, and assign judges and stewards to tables
+- switch Tables to "Competition Mode"
+- use the Test Data Generator above to prepare a score spreadsheet
 - use score upload tool to upload score spreadsheet
 - check admin area
-- close comp 
+- set all closing dates, session dates and award ceremony to the past
 - check admin area
-- publish results
+
+  - should see a "Publish Results" and "Launch Award Presentation" button
+
 - check awards presentation
+- publish results & check working
 
 # Cleanup
 
@@ -121,5 +149,7 @@
   - delete main db
   - copy backup across
   - fix perms
--  remove password restriction in `.htaccess`
+-  remove site restrictions
+
+>  `cp .htaccess.unrestricted .htaccess.`
 
